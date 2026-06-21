@@ -1,0 +1,51 @@
+# =============================================================================
+# Staging Models - Source definitions and data quality tests
+# =============================================================================
+
+version: 2
+
+sources:
+  - name: raw
+    description: Raw e-commerce events written by Spark stream processor
+    schema: public
+    tables:
+      - name: events
+        identifier: raw_events
+        description: Raw event stream from Kafka via Spark Structured Streaming
+
+models:
+  - name: stg_events
+    description: Cleaned and typed staging view of raw e-commerce events
+    columns:
+      - name: user_id
+        description: Unique user identifier
+        tests:
+          - not_null
+      - name: event_type
+        description: Type of e-commerce event
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['page_view', 'add_to_cart', 'purchase', 'unknown']
+      - name: product_id
+        description: Product identifier
+        tests:
+          - not_null
+      - name: category
+        description: Product category
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Electronics', 'Clothing', 'Books', 'Home', 'Sports', 'Unknown']
+      - name: price
+        description: Product unit price
+        tests:
+          - not_null
+      - name: event_timestamp
+        description: When the event occurred
+        tests:
+          - not_null
+      - name: ingestion_timestamp
+        description: When the record was ingested into the warehouse
+        tests:
+          - not_null

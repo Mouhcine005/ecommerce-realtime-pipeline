@@ -1,0 +1,62 @@
+# =============================================================================
+# Mart Models - Data quality tests for analytics tables
+# =============================================================================
+
+version: 2
+
+models:
+  - name: mart_revenue
+    description: Revenue metrics aggregated by hour, date, and category
+    columns:
+      - name: event_hour
+        description: Hour bucket for the aggregation
+        tests:
+          - not_null
+      - name: event_date
+        description: Date of the events
+        tests:
+          - not_null
+      - name: category
+        description: Product category
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Electronics', 'Clothing', 'Books', 'Home', 'Sports', 'Unknown']
+      - name: total_revenue
+        description: Total revenue for the hour/category
+        tests:
+          - not_null
+      - name: order_count
+        description: Number of purchase orders
+        tests:
+          - not_null
+
+  - name: mart_funnel
+    description: Conversion funnel metrics by category
+    columns:
+      - name: category
+        description: Product category
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Electronics', 'Clothing', 'Books', 'Home', 'Sports', 'Unknown']
+      - name: total_page_views
+        description: Total page view events
+        tests:
+          - not_null
+      - name: total_add_to_carts
+        description: Total add to cart events
+        tests:
+          - not_null
+      - name: total_purchases
+        description: Total purchase events
+        tests:
+          - not_null
+      - name: cart_rate_pct
+        description: Add to cart rate as percentage of page views
+        tests:
+          - not_null
+      - name: overall_conversion_pct
+        description: Overall conversion rate as percentage
+        tests:
+          - not_null

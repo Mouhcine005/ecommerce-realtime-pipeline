@@ -1,0 +1,16 @@
+# =============================================================================
+# dbt Profiles - PostgreSQL connection configuration
+# Uses environment variables from Docker Compose
+# =============================================================================
+ecommerce_pipeline:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'postgres') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5432') | int }}"
+      user: "{{ env_var('POSTGRES_USER', 'admin') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'admin') }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'ecommerce') }}"
+      schema: public
+      threads: 4

@@ -1,0 +1,7 @@
+# =============================================================================
+# Spark Stream Processor Dependencies
+# Note: Primary execution is via spark-submit in Docker with --packages
+# These are listed for reference and local linting
+# =============================================================================
+pyspark==3.4.1
+delta-spark==2.4.0

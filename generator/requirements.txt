@@ -1,0 +1,7 @@
+# =============================================================================
+# Event Generator Dependencies
+# Pinned versions for reproducible local execution
+# =============================================================================
+faker==24.4.0
+kafka-python==2.0.2
+python-dotenv==1.0.1
